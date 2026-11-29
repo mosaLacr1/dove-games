@@ -1,0 +1,697 @@
+/* ============================================================
+   外壳样式：顶栏 / 大厅 / 游戏框架 / 规则弹窗
+   只允许引用 tokens.css 的变量
+   ============================================================ */
+
+/* ============ 顶栏 ============ */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px clamp(12px, 3vw, 28px);
+  background: var(--topbar-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  display: grid;
+  place-items: center;
+  color: var(--p1);
+}
+
+.brand-mark svg {
+  width: 24px;
+  height: 24px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand-title {
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+.brand-sub {
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.topbar-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.icon-btn:hover {
+  background: var(--btn-hover);
+  border-color: color-mix(in srgb, var(--text) 22%, transparent);
+}
+
+.icon-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ============ 大厅 ============ */
+.lobby {
+  width: min(1080px, 100%);
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 42px) clamp(14px, 3vw, 28px) 72px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  align-items: center;
+  gap: clamp(14px, 3vw, 36px);
+  padding-bottom: 10px;
+}
+
+.hero-kicker {
+  margin: 0 0 10px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero h1 {
+  font-size: clamp(26px, 4.2vw, 38px);
+  line-height: 1.16;
+}
+
+.hero-desc {
+  margin: 12px 0 0;
+  max-width: 36em;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.hero-resume {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 5px 12px 5px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, var(--p1) 32%, var(--line));
+  background: color-mix(in srgb, var(--p1) 8%, var(--panel));
+  color: var(--text);
+  font-size: 12.5px;
+  text-decoration: none;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.hero-resume:hover {
+  background: color-mix(in srgb, var(--p1) 14%, var(--panel));
+  border-color: color-mix(in srgb, var(--p1) 48%, var(--line));
+}
+
+.hero-resume .glyph {
+  width: 15px;
+  height: 15px;
+  color: var(--p1);
+}
+
+.hero-art {
+  color: color-mix(in srgb, var(--p1) 70%, var(--text));
+  justify-self: end;
+  width: min(320px, 100%);
+}
+
+.hero-art svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: clamp(18px, 3vw, 30px);
+  padding-top: 16px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.section-head h2 {
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+
+.section-head .count {
+  font-size: 12px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+
+/* ============ 游戏卡片 ============ */
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(258px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.tone-p1 {
+  --card-tone: var(--p1);
+}
+
+.tone-p2 {
+  --card-tone: var(--p2);
+}
+
+.tone-accent {
+  --card-tone: var(--accent);
+}
+
+.tone-gold {
+  --card-tone: var(--gold);
+}
+
+.tone-diamond {
+  --card-tone: var(--diamond);
+}
+
+.game-card {
+  --card-tone: var(--p1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.game-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--card-tone) 42%, var(--line));
+  box-shadow: var(--shadow);
+}
+
+.game-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.game-card-art {
+  height: 94px;
+  display: grid;
+  place-items: center;
+  background: var(--panel-2);
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--card-tone);
+}
+
+.game-card-art svg {
+  width: 46px;
+  height: 46px;
+}
+
+.game-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 13px 15px 15px;
+}
+
+.game-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.game-card-head h3 {
+  font-size: 16px;
+  letter-spacing: 0.01em;
+}
+
+.game-card-cta {
+  margin-left: auto;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  background: var(--panel-2);
+  transition:
+    background 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease;
+}
+
+.game-card-cta .glyph {
+  width: 14px;
+  height: 14px;
+}
+
+.game-card:hover .game-card-cta {
+  color: var(--primary-fg);
+  background: linear-gradient(180deg, var(--primary-bg-1), var(--primary-bg-2));
+  border-color: var(--primary-border);
+}
+
+.game-card-tagline {
+  font-size: 13px;
+  color: var(--muted);
+  min-height: 2.9em;
+}
+
+/* 灵感来源：「受 … 的启发」，用卡片色调压边，不抢标题 */
+.game-card-inspired {
+  margin-top: -3px;
+  padding-left: 7px;
+  border-left: 2px solid color-mix(in srgb, var(--card-tone) 45%, transparent);
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: color-mix(in srgb, var(--card-tone) 58%, var(--muted));
+}
+
+.game-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-soft);
+  color: var(--muted);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.chip .glyph {
+  width: 13px;
+  height: 13px;
+}
+
+.chip-tag {
+  border-style: dashed;
+}
+
+/* 空位：提示以后往这里加游戏 */
+.slot-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 172px;
+  padding: 20px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-lg);
+  color: var(--muted);
+  font-size: 12.5px;
+  text-align: center;
+  background: transparent;
+}
+
+.slot-card code {
+  font-size: 11.5px;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--tag-bg);
+  border: 1px solid var(--line-soft);
+}
+
+.slot-card .glyph {
+  width: 24px;
+  height: 24px;
+  color: var(--muted);
+}
+
+.empty-panel {
+  margin-top: 14px;
+}
+
+.lobby-foot {
+  margin-top: 34px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-soft);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.lobby-foot .dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+/* ============ 游戏框架 ============ */
+.game-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.game-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px clamp(12px, 3vw, 24px);
+  background: var(--topbar-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.game-bar .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.game-bar .btn .glyph {
+  width: 15px;
+  height: 15px;
+}
+
+.game-bar-title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-left: 2px;
+}
+
+.game-bar-title h1 {
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.game-bar-title .sub {
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.game-bar-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.game-body {
+  flex: 1;
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  padding: clamp(14px, 2.4vw, 24px);
+}
+
+.game-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46vh;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.game-loading .glyph {
+  width: 34px;
+  height: 34px;
+  color: var(--p1);
+}
+
+/* ============ 错误兜底 ============ */
+.error-panel {
+  max-width: 620px;
+  margin: clamp(24px, 6vh, 64px) auto;
+}
+
+.error-panel h2 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.error-panel p {
+  margin: 6px 0;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.error-panel pre {
+  margin: 12px 0;
+  padding: 10px 12px;
+  max-height: 180px;
+  overflow: auto;
+  border-radius: var(--radius-md);
+  background: var(--panel-2);
+  border: 1px solid var(--line-soft);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--danger);
+  white-space: pre-wrap;
+}
+
+.error-panel .actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* ============ 规则弹窗 ============ */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--backdrop);
+  animation: fade-in 0.14s ease;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal {
+  width: min(700px, 100%);
+  max-height: min(84vh, 820px);
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.modal-head h2 {
+  font-size: 16px;
+}
+
+.modal-head .small {
+  color: var(--muted);
+}
+
+.modal-body {
+  padding: 16px 18px 22px;
+  overflow: auto;
+}
+
+.prose {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose h3 {
+  margin: 20px 0 6px;
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.prose h4 {
+  margin: 14px 0 4px;
+  font-size: 13.5px;
+  color: var(--text);
+}
+
+.prose p {
+  margin: 8px 0;
+}
+
+.prose ul,
+.prose ol {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+
+.prose li {
+  margin: 4px 0;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 13px;
+}
+
+.prose th,
+.prose td {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.prose th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  padding: 1px 5px;
+  border-radius: var(--radius-sm);
+  background: var(--tag-bg);
+  border: 1px solid var(--line-soft);
+}
+
+/* ============ 提示条微调（底栏与游戏内行动栏会遮挡，默认贴底） ============ */
+.toasts {
+  bottom: 22px;
+}
+
+/* ============ 骨架补充 ============ */
+.modal-close {
+  margin-left: auto;
+}
+
+.template-counter {
+  font-family: var(--font-mono);
+  font-size: 34px;
+  margin: 10px 0 14px;
+}
+
+.template-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* ============ 窄屏 ============ */
+@media (max-width: 720px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-art {
+    display: none;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .game-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+
+  .game-card-tagline {
+    min-height: 0;
+  }
+
+  .game-bar-title .sub {
+    display: none;
+  }
+
+  .modal-body {
+    padding: 14px 14px 20px;
+  }
+}

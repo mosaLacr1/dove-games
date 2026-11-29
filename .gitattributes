@@ -1,0 +1,8 @@
+# 统一用 LF 存进仓库，避免 Windows 上 CRLF 造成的整文件 diff
+* text=auto eol=lf
+
+*.zip binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff2 binary

@@ -1,0 +1,53 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 同一时刻只跑一次部署，新的 push 取消排队中的旧任务
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # .npmrc 把 cache 指到了仓库内的 .npm-cache，CI 里改到临时目录更干净
+      - name: Install
+        run: npm ci --cache "$RUNNER_TEMP/npm-cache"
+
+      # 类型检查 + 单测 + 美术守卫 + 生产构建，任何一步失败都不部署
+      - name: Check & build
+        run: npm run check
+
+      # enablement: 仓库还没开 Pages 时由这里自动打开（需要 pages: write）
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,8 @@
+node_modules
+dist
+.install.log
+*.local
+.vite
+.npm-cache
+.tmp
+shots

@@ -1,0 +1,67 @@
+/* ============================================================
+   图标底座：尺寸 + 语义色
+   颜色一律来自 tokens.css，业务代码不写裸色值
+   ============================================================ */
+
+.glyph {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  display: inline-block;
+  vertical-align: -0.15em;
+}
+
+.glyph-lg {
+  width: 28px;
+  height: 28px;
+}
+
+.glyph-xl {
+  width: 44px;
+  height: 44px;
+}
+
+/* 资源色 */
+.glyph-wood {
+  color: var(--wood);
+}
+
+.glyph-stone {
+  color: var(--stone);
+}
+
+.glyph-iron {
+  color: var(--iron);
+}
+
+.glyph-gold {
+  color: var(--gold);
+}
+
+.glyph-diamond {
+  color: var(--diamond);
+}
+
+/* 阵营色 */
+.dove-p1 {
+  color: var(--p1);
+}
+
+.dove-p2 {
+  color: var(--p2);
+}
+
+/* 循环动画只有一条：pulse（见 ART_STYLE §5） */
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.pulse {
+  animation: pulse 1.6s ease-in-out infinite;
+}

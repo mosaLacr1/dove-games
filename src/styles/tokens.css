@@ -1,0 +1,120 @@
+/* ============================================================
+   设计令牌（Design Tokens）—— 这套美术风格唯一的颜色/字体/圆角来源
+   - 浅色为默认，深色通过 <html data-theme="dark"> 覆盖
+   - 业务样式只允许引用这里的 var()，不允许出现裸色值
+   ============================================================ */
+:root {
+  /* 底色与面板 */
+  --bg: #f6f3ec;
+  --bg-glow-1: rgba(20, 150, 100, 0.07);
+  --bg-glow-2: rgba(200, 130, 20, 0.07);
+  --panel: #ffffff;
+  --panel-2: #faf7f1;
+  --panel-3: #f2ece1;
+  --line: #ded4c4;
+  --line-soft: #ece4d7;
+
+  /* 文字 */
+  --text: #20272e;
+  --muted: #6f7b88;
+
+  /* 阵营与语义色 */
+  --p1: #0e8f5c;
+  --p2: #b06a00;
+  --danger: #c23b2c;
+  --accent: #2563eb;
+
+  /* 资源色 */
+  --wood: #8a5a2b;
+  --stone: #5c6a78;
+  --iron: #8a6a48;
+  --gold: #a97e00;
+  --diamond: #0d7c96;
+
+  /* 阴影 */
+  --shadow: 0 10px 28px rgba(70, 52, 28, 0.12);
+  --shadow-soft: 0 2px 8px rgba(70, 52, 28, 0.08);
+
+  /* 控件 */
+  --btn-bg: #f6f1e8;
+  --btn-hover: #ede5d7;
+  --btn-border: #ded4c4;
+  --cell-bg: #fbf8f2;
+  --cell-hover: #ffffff;
+  --topbar-bg: rgba(255, 255, 255, 0.86);
+  --backdrop: rgba(38, 32, 22, 0.42);
+  --hp-track: #efe0d2;
+  --primary-bg-1: #17a06a;
+  --primary-bg-2: #0d7d51;
+  --primary-fg: #ffffff;
+  --primary-border: #129160;
+  --tag-bg: rgba(0, 0, 0, 0.03);
+
+  /* 地图提示 */
+  --hint-move: rgba(37, 99, 235, 0.9);
+  --hint-move-bg: rgba(37, 99, 235, 0.08);
+  --hint-mine: rgba(190, 105, 0, 0.9);
+  --hint-mine-bg: rgba(220, 140, 20, 0.1);
+
+  /* 字体与圆角：所有新游戏沿用同一套 */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, monospace;
+  --radius-sm: 7px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+  --stroke-hair: 1.4px;
+  --stroke-base: 1.6px;
+  --stroke-bold: 1.8px;
+
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #0a0d12;
+  --bg-glow-1: rgba(61, 220, 151, 0.06);
+  --bg-glow-2: rgba(255, 180, 84, 0.05);
+  --panel: #121a23;
+  --panel-2: #0d131a;
+  --panel-3: #16202a;
+  --line: #24303c;
+  --line-soft: #1a232d;
+
+  --text: #e8eff6;
+  --muted: #8fa1b3;
+
+  --p1: #3ddc97;
+  --p2: #ffb454;
+  --danger: #ff6b6b;
+  --accent: #6ea8ff;
+
+  --wood: #c8a06a;
+  --stone: #9aa7b4;
+  --iron: #d9c3a5;
+  --gold: #f2c94c;
+  --diamond: #63e6ff;
+
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow-soft: 0 2px 10px rgba(0, 0, 0, 0.25);
+
+  --btn-bg: #16202a;
+  --btn-hover: #1d2936;
+  --btn-border: #24303c;
+  --cell-bg: #0e141b;
+  --cell-hover: #131c25;
+  --topbar-bg: rgba(10, 13, 18, 0.86);
+  --backdrop: rgba(4, 6, 9, 0.66);
+  --hp-track: #25181c;
+  --primary-bg-1: #2fbf83;
+  --primary-bg-2: #219066;
+  --primary-fg: #06261a;
+  --primary-border: #38d698;
+  --tag-bg: rgba(255, 255, 255, 0.04);
+
+  --hint-move: rgba(110, 168, 255, 0.9);
+  --hint-move-bg: rgba(110, 168, 255, 0.1);
+  --hint-mine: rgba(255, 180, 84, 0.92);
+  --hint-mine-bg: rgba(255, 180, 84, 0.08);
+
+  color-scheme: dark;
+}

@@ -1,0 +1,352 @@
+/* 浮萍棋：棋盘舞台 + 右侧面板。只引用 tokens.css 的变量 */
+
+.duckweed {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 322px;
+  gap: 16px;
+  align-items: start;
+}
+
+.dw-stage {
+  position: relative;
+  min-width: 0;
+}
+
+.dw-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  touch-action: none;
+}
+
+.dw-canvas.is-aiming {
+  cursor: crosshair;
+}
+
+.dw-banner {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.dw-banner strong {
+  color: var(--text);
+  font-size: 13px;
+}
+
+.dw-banner .btn {
+  margin-left: auto;
+}
+
+.dw-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  background: var(--backdrop);
+}
+
+.dw-result {
+  width: min(380px, 100%);
+}
+
+.dw-result h2 {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.dw-result p {
+  margin: 4px 0;
+  font-size: 13px;
+}
+
+.dw-score {
+  font-family: var(--font-mono);
+  font-size: 12px !important;
+  color: var(--muted);
+  margin-top: 8px !important;
+}
+
+.dw-result-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* ============ 右侧面板 ============ */
+
+.dw-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: var(--shadow-soft);
+  min-width: 0;
+}
+
+.dw-turn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.dw-turn-name {
+  font-size: 13.5px;
+  font-weight: 650;
+}
+
+.dw-turn.is-me .dw-turn-name {
+  color: var(--p1);
+}
+
+.dw-turn.is-ai .dw-turn-name {
+  color: var(--p2);
+}
+
+.dw-ap {
+  display: flex;
+  gap: 5px;
+}
+
+.dw-shot-flag {
+  font-size: 10.5px;
+  color: var(--p2);
+  border: 1px solid color-mix(in srgb, var(--p2) 40%, transparent);
+  border-radius: var(--radius-pill);
+  padding: 0 7px;
+  line-height: 16px;
+}
+
+.dw-ap-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: transparent;
+}
+
+.dw-ap-dot.is-on {
+  background: var(--p1);
+  border-color: var(--p1);
+}
+
+.dw-players {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dw-player-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--tag-bg);
+  border: 1px solid transparent;
+  font-size: 12px;
+}
+
+.dw-player-row:not(.is-ai) {
+  border-color: color-mix(in srgb, var(--p1) 26%, transparent);
+}
+
+.dw-player-row.is-ai {
+  border-color: color-mix(in srgb, var(--p2) 22%, transparent);
+}
+
+.dw-player-name {
+  font-weight: 650;
+  font-size: 12.5px;
+}
+
+.dw-player-row:not(.is-ai) .dw-player-name {
+  color: var(--p1);
+}
+
+.dw-player-row.is-ai .dw-player-name {
+  color: var(--p2);
+}
+
+.dw-hp {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.dw-heart {
+  width: 13px;
+  height: 13px;
+}
+
+.dw-heart.is-full {
+  color: var(--danger);
+}
+
+.dw-heart.is-empty {
+  color: var(--line);
+}
+
+.dw-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--muted);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.dw-stat .glyph {
+  width: 13px;
+  height: 13px;
+}
+
+.dw-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.dw-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 7px 4px 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--text);
+  font-size: 11.5px;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.08s ease;
+}
+
+.dw-action:hover:not(:disabled) {
+  background: var(--btn-hover);
+}
+
+.dw-action:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.dw-action:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.dw-action:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.dw-action.is-active {
+  border-color: color-mix(in srgb, var(--p1) 60%, transparent);
+  background: color-mix(in srgb, var(--p1) 12%, var(--panel));
+}
+
+.dw-action-icon .glyph {
+  width: 18px;
+  height: 18px;
+}
+
+.dw-action-cost {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.dw-end {
+  width: 100%;
+}
+
+.dw-hint {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  min-height: 2.9em;
+}
+
+.dw-log {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.dw-log-line {
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dw-log-line:first-child {
+  color: var(--text);
+}
+
+.dw-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.dw-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.dw-legend .glyph {
+  width: 12px;
+  height: 12px;
+}
+
+@media (max-width: 900px) {
+  .duckweed {
+    grid-template-columns: 1fr;
+  }
+
+  .dw-actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .dw-hint {
+    min-height: 0;
+  }
+}

@@ -1,0 +1,126 @@
+/* 斑鸠翻牌：卡片与结算面板。只引用 tokens.css 的变量。 */
+
+.memory {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 620px;
+}
+
+.memory-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.memory-sizes,
+.memory-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.memory-hint {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.memory-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.memory-card {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    transform 0.14s ease,
+    border-color 0.14s ease,
+    background 0.14s ease,
+    box-shadow 0.14s ease;
+}
+
+.memory-card:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--text) 26%, var(--line));
+  box-shadow: var(--shadow-soft);
+}
+
+.memory-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.memory-card:disabled {
+  cursor: default;
+}
+
+.memory-card.is-open {
+  background: var(--panel);
+}
+
+.memory-card.is-matched {
+  border-color: color-mix(in srgb, var(--p1) 50%, transparent);
+  background: color-mix(in srgb, var(--p1) 9%, var(--panel));
+}
+
+.memory-card.is-wrong {
+  border-color: color-mix(in srgb, var(--danger) 55%, transparent);
+  background: color-mix(in srgb, var(--danger) 8%, var(--panel));
+}
+
+.memory-card > .glyph {
+  width: 46%;
+  height: 46%;
+}
+
+.memory-back {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.memory-back .glyph {
+  width: 42%;
+  height: 42%;
+  color: var(--muted);
+  opacity: 0.75;
+}
+
+.memory-card.is-open .memory-back {
+  display: none;
+}
+
+.memory-result {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.memory-result h3 {
+  font-size: 15px;
+}
+
+.memory-result .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.memory-board.is-locked .memory-card:not(.is-open) {
+  cursor: wait;
+}

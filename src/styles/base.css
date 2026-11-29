@@ -1,0 +1,395 @@
+/* ============================================================
+   基础组件样式（从斑鸠大战 global.css 裁出的通用部分）
+   依赖 tokens.css；用到更多组件时，从原仓库 global.css 里挑对应区块
+   ============================================================ */
+
+/* 业务样式：颜色 / 字体 / 圆角一律引用 tokens.css 中的变量，不写裸值 */
+
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1100px 560px at 18% -10%, var(--bg-glow-1), transparent 62%),
+    radial-gradient(900px 480px at 92% 0%, var(--bg-glow-2), transparent 58%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+
+code,
+.timer-value,
+.inv-count {
+  font-family: var(--font-mono);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 12px;
+}
+
+.warn-text {
+  color: var(--p2);
+}
+
+/* ============ 应用骨架 ============ */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-title {
+  justify-content: center;
+  align-items: center;
+}
+
+/* ============ 按钮 ============ */
+.btn {
+  border: 1px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 7px 14px;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.08s ease;
+  white-space: nowrap;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--btn-hover);
+  border-color: color-mix(in srgb, var(--text) 22%, transparent);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, var(--primary-bg-1), var(--primary-bg-2));
+  border-color: var(--primary-border);
+  color: var(--primary-fg);
+  font-weight: 650;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--primary-bg-1) 88%, white),
+    color-mix(in srgb, var(--primary-bg-2) 92%, white)
+  );
+  border-color: var(--primary-border);
+}
+
+.btn-ghost {
+  background: transparent;
+}
+
+.btn-small {
+  padding: 5px 10px;
+  font-size: 13px;
+}
+
+.btn-tiny {
+  padding: 3px 8px;
+  font-size: 12px;
+  border-radius: 6px;
+}
+
+.btn-large {
+  padding: 12px 28px;
+  font-size: 16px;
+  border-radius: 10px;
+}
+
+.btn-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ============ 面板 ============ */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow-soft);
+}
+
+.player-panel.is-current {
+  border-color: color-mix(in srgb, var(--p1) 45%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--p1) 14%, transparent), var(--shadow-soft);
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.panel-head h2 {
+  font-size: 15px;
+}
+
+.player-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.player-dot.owner-0 {
+  background: var(--p1);
+  box-shadow: 0 0 7px color-mix(in srgb, var(--p1) 60%, transparent);
+}
+
+.player-dot.owner-1 {
+  background: var(--p2);
+  box-shadow: 0 0 7px color-mix(in srgb, var(--p2) 60%, transparent);
+}
+
+.badge {
+  font-size: 11px;
+  border-radius: 999px;
+  padding: 1px 8px;
+  border: 1px solid var(--line);
+}
+
+.badge-active {
+  color: var(--p1);
+  border-color: color-mix(in srgb, var(--p1) 50%, transparent);
+  background: color-mix(in srgb, var(--p1) 10%, transparent);
+}
+
+.panel-head .small {
+  margin-left: auto;
+}
+
+.unit-list {
+  list-style: none;
+  margin: 8px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.unit-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: var(--tag-bg);
+  border: 1px solid transparent;
+  font-size: 13px;
+}
+
+.unit-chip.has-actions {
+  border-color: color-mix(in srgb, var(--p1) 28%, transparent);
+}
+
+.unit-chip-id {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.unit-chip .muted {
+  margin-left: auto;
+}
+
+.inv-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.inv-head h3 {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.inv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.inv-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px 4px;
+  border-radius: 8px;
+  border: 1px solid var(--line-soft);
+  background: var(--panel-2);
+  cursor: pointer;
+  transition:
+    border-color 0.12s ease,
+    transform 0.08s ease;
+}
+
+.inv-cell:hover {
+  border-color: color-mix(in srgb, var(--text) 24%, transparent);
+  transform: translateY(-1px);
+}
+
+.inv-cell .glyph {
+  width: 26px;
+  height: 26px;
+}
+
+.inv-cell.weapon {
+  color: color-mix(in srgb, var(--p2) 80%, var(--text));
+}
+
+.inv-cell.tool {
+  color: color-mix(in srgb, var(--accent) 70%, var(--text));
+}
+
+.inv-cell.armor {
+  color: var(--iron);
+}
+
+.inv-cell.shield {
+  color: var(--accent);
+}
+
+.inv-count {
+  position: absolute;
+  top: 2px;
+  right: 5px;
+  font-size: 11px;
+  color: var(--text);
+}
+
+.inv-name {
+  font-size: 10px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.15;
+}
+
+.empty-hint {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ============ 提示气泡 ============ */
+.toasts {
+  position: fixed;
+  left: 50%;
+  bottom: 122px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  z-index: 80;
+  pointer-events: none;
+  max-width: calc(100vw - 32px);
+}
+
+.toast {
+  pointer-events: auto;
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 12.5px;
+  text-align: left;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  animation: toast-in 0.18s ease-out;
+  cursor: pointer;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toast-success {
+  border-color: color-mix(in srgb, var(--p1) 55%, transparent);
+  background: color-mix(in srgb, var(--p1) 12%, var(--panel));
+}
+
+.toast-error {
+  border-color: color-mix(in srgb, var(--danger) 55%, transparent);
+  background: color-mix(in srgb, var(--danger) 10%, var(--panel));
+}
+
+.toast-warn {
+  border-color: color-mix(in srgb, var(--p2) 55%, transparent);
+  background: color-mix(in srgb, var(--p2) 12%, var(--panel));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

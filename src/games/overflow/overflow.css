@@ -1,0 +1,388 @@
+/* 溢出！：棋盘 + 四周箭头 + 右侧面板。只引用 tokens.css 的变量 */
+
+.of-game {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 18px;
+  align-items: start;
+}
+
+.of-stage {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 28px;
+  grid-template-rows: 28px auto 28px;
+  gap: 4px;
+  width: 100%;
+  max-width: 560px;
+}
+
+.of-gutter {
+  display: grid;
+  gap: 3px;
+}
+
+.of-gutter.is-vertical {
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+}
+
+.of-gutter.is-horizontal {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.of-arrow {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background 0.12s ease,
+    color 0.12s ease,
+    border-color 0.12s ease;
+}
+
+.of-arrow:hover:not(:disabled) {
+  background: var(--btn-hover);
+  color: var(--text);
+  border-color: var(--btn-border);
+}
+
+.of-arrow:disabled {
+  opacity: 0.22;
+  cursor: not-allowed;
+}
+
+.of-arrow:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* ============ 棋盘 ============ */
+
+.of-board {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  overflow: hidden;
+  touch-action: none;
+  box-shadow: var(--shadow-soft);
+}
+
+.of-board.is-placing {
+  cursor: crosshair;
+}
+
+.of-cells {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(7, 1fr);
+}
+
+.of-cell {
+  border-right: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.of-cell.is-gray {
+  background: var(--panel-3);
+}
+
+.of-cell.is-target {
+  background: color-mix(in srgb, var(--accent) 20%, var(--panel-3));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.of-block,
+.of-ghost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% / 7);
+  height: calc(100% / 7);
+  pointer-events: none;
+}
+
+.of-block {
+  transition: transform 0.18s ease;
+  will-change: transform;
+}
+
+.of-face {
+  position: absolute;
+  inset: 2px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--tone);
+  border: 1px solid color-mix(in srgb, var(--tone) 65%, var(--text));
+  color: var(--primary-fg);
+  transition: background 0.2s ease;
+}
+
+.of-block.is-immovable .of-face {
+  border-width: 2px;
+  border-style: double;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 40%, transparent);
+}
+
+.of-block.is-immovable .of-face .glyph {
+  width: 54%;
+  height: 54%;
+  opacity: 0.92;
+}
+
+.of-ghost > span {
+  position: absolute;
+  inset: 2px;
+  border-radius: 6px;
+  background: var(--tone);
+  animation: of-ghost-out 0.46s ease forwards;
+}
+
+@keyframes of-ghost-out {
+  0% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+}
+
+.of-line-highlight {
+  position: absolute;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--accent) 42%, transparent);
+  pointer-events: none;
+  transition: all 0.12s ease;
+}
+
+/* ============ 色调 ============ */
+
+.of-tone-p1 {
+  --tone: var(--p1);
+}
+
+.of-tone-p2 {
+  --tone: var(--p2);
+}
+
+.of-tone-accent {
+  --tone: var(--accent);
+}
+
+.of-tone-diamond {
+  --tone: var(--diamond);
+}
+
+.of-tone-gold {
+  --tone: var(--gold);
+}
+
+/* ============ 右侧面板 ============ */
+
+.of-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: var(--shadow-soft);
+  min-width: 0;
+}
+
+.of-turn {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 13.5px;
+  font-weight: 650;
+}
+
+.of-turn.is-me {
+  color: var(--p1);
+}
+
+.of-turn-sub {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+
+.of-seats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.of-seat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--tag-bg);
+  border: 1px solid transparent;
+  font-size: 12px;
+}
+
+.of-seat.is-current {
+  border-color: color-mix(in srgb, var(--tone) 55%, transparent);
+  background: color-mix(in srgb, var(--tone) 8%, var(--panel));
+}
+
+.of-seat.is-out {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+.of-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  background: var(--tone);
+  flex: none;
+}
+
+.of-seat-name {
+  font-weight: 650;
+}
+
+.of-seat-count {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+
+.of-seat-immo {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.of-seat-immo .glyph {
+  width: 12px;
+  height: 12px;
+}
+
+.of-out {
+  font-size: 10.5px;
+  color: var(--danger);
+  border: 1px solid color-mix(in srgb, var(--danger) 45%, transparent);
+  border-radius: var(--radius-pill);
+  padding: 0 6px;
+}
+
+.of-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.of-hint {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  min-height: 2.9em;
+}
+
+.of-log {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.of-log p {
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.of-log p:first-child {
+  color: var(--text);
+}
+
+.of-result {
+  padding-top: 10px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.of-result h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.of-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ============ 配置界面 ============ */
+
+.of-config {
+  max-width: 560px;
+  margin: 5vh auto 0;
+}
+
+.of-config h3 {
+  margin: 16px 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.of-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.of-choice-start {
+  margin-top: 22px;
+}
+
+/* ============ 窄屏 ============ */
+
+@media (max-width: 900px) {
+  .of-game {
+    grid-template-columns: 1fr;
+  }
+
+  .of-stage {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .of-hint {
+    min-height: 0;
+  }
+}

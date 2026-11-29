@@ -1,0 +1,845 @@
+﻿/* 一页任务（One Page Quest · 斑鸠版）
+ * 只引用 tokens.css 里的令牌，不出现裸色值。
+ */
+
+.opq {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 16px;
+  align-items: start;
+}
+
+.opq-main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.opq-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.opq-label {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.opq-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  vertical-align: -3px;
+}
+
+.opq-icon-dim {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+/* ------------------------------ 顶部进度 ------------------------------ */
+
+.opq-top {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.opq-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.opq-act {
+  font-weight: 700;
+}
+
+.opq-purse {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--cell-bg);
+  color: var(--gold);
+}
+
+.opq-purse strong {
+  font-family: var(--font-mono);
+  font-size: 16px;
+}
+
+.opq-progress {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.opq-step {
+  min-width: 46px;
+  text-align: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.opq-step.is-done {
+  border-style: solid;
+  border-color: var(--p1);
+  color: var(--p1);
+  background: color-mix(in srgb, var(--p1) 10%, transparent);
+}
+
+.opq-step.is-now {
+  border-style: solid;
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  font-weight: 700;
+}
+
+.opq-step.is-boss.is-now {
+  border-color: var(--danger);
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+}
+
+/* -------------------------------- 敌人 -------------------------------- */
+
+.opq-enemy {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.opq-enemy-art {
+  flex: none;
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-soft);
+  background: var(--panel-2);
+  color: var(--p2);
+}
+
+.opq-art {
+  width: 62px;
+  height: 62px;
+}
+
+.opq-enemy-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.opq-enemy-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.opq-threshold {
+  font-family: var(--font-mono);
+}
+
+.opq-boss-rule {
+  margin: 2px 0 4px;
+  padding: 6px 10px;
+  border-left: 3px solid var(--danger);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--danger) 8%, transparent);
+  font-size: 13px;
+}
+
+/* -------------------------------- 骰子 -------------------------------- */
+
+.opq-dice {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.opq-dice-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.opq-rerolls {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.opq-reroll-box {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  border: 1px dashed var(--line);
+  color: var(--line);
+}
+
+.opq-reroll-box.is-full {
+  border-style: solid;
+  border-color: var(--p1);
+  color: var(--p1);
+  background: color-mix(in srgb, var(--p1) 12%, transparent);
+}
+
+.opq-reroll-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.opq-dice-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.opq-die {
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--line);
+  background: var(--cell-bg);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.opq-die:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--muted);
+}
+
+.opq-die.is-keep {
+  border-color: var(--p1);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--p1) 24%, transparent);
+  background: color-mix(in srgb, var(--p1) 8%, var(--cell-bg));
+}
+
+.opq-die.is-new {
+  animation: opq-pop 0.24s ease;
+}
+
+.opq-die.is-small {
+  width: 44px;
+  height: 44px;
+}
+
+.opq-die:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.opq-die-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  width: 38px;
+  height: 38px;
+  gap: 3px;
+}
+
+.opq-die.is-small .opq-die-grid {
+  width: 28px;
+  height: 28px;
+  gap: 2px;
+}
+
+.opq-pip {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  align-self: center;
+  justify-self: center;
+}
+
+.opq-die.is-small .opq-pip {
+  width: 6px;
+  height: 6px;
+}
+
+@keyframes opq-pop {
+  from {
+    transform: scale(0.86) rotate(-4deg);
+  }
+  to {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.opq-dice-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* -------------------------------- 骰型 -------------------------------- */
+
+.opq-combos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.opq-combo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px;
+}
+
+.opq-combo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  text-align: left;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--line);
+  background: var(--cell-bg);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.12s ease, transform 0.12s ease;
+}
+
+.opq-combo:hover {
+  transform: translateY(-1px);
+  border-color: var(--muted);
+}
+
+.opq-combo.is-active {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--cell-bg));
+}
+
+.opq-combo.is-critical {
+  box-shadow: inset 0 -3px 0 var(--gold);
+}
+
+.opq-combo.is-victory {
+  box-shadow: inset 0 -3px 0 var(--p1);
+}
+
+.opq-combo-name {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.opq-combo-dice {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.opq-combo-power {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* -------------------------------- 结算条 -------------------------------- */
+
+.opq-preview {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-left: 4px solid var(--line);
+}
+
+.opq-preview.is-victory {
+  border-left-color: var(--p1);
+}
+
+.opq-preview.is-critical {
+  border-left-color: var(--gold);
+}
+
+.opq-preview.is-defeat {
+  border-left-color: var(--danger);
+}
+
+.opq-formula {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.opq-formula-cell {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.opq-formula-cell em {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-style: normal;
+}
+
+.opq-times {
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.opq-power {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.opq-outcome {
+  flex: 1 1 200px;
+  font-size: 13px;
+}
+
+/* -------------------------------- 结果 -------------------------------- */
+
+.opq-result {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.opq-result.is-critical {
+  border-left: 4px solid var(--gold);
+}
+
+.opq-result.is-victory {
+  border-left: 4px solid var(--p1);
+}
+
+.opq-result.is-defeat {
+  border-left: 4px solid var(--danger);
+}
+
+.opq-result-title {
+  margin: 0;
+  font-size: 24px;
+}
+
+.opq-rewards {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.opq-result-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* -------------------------------- 商店 -------------------------------- */
+
+.opq-shop {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.opq-shop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.opq-shop-dice {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  background: var(--panel-2);
+  border: 1px dashed var(--line);
+}
+
+.opq-sub {
+  margin: 6px 0 0;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.opq-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 8px;
+}
+
+.opq-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+  padding: 8px 10px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--cell-bg);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.12s ease, transform 0.12s ease;
+}
+
+.opq-item:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+}
+
+.opq-item:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.opq-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.opq-item-die {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.opq-item-cost {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--gold);
+}
+
+.opq-item-name {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.opq-item-blurb {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.opq-item.is-sold {
+  border-style: dashed;
+}
+
+.opq-item-sold {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  font-size: 11px;
+  color: var(--p1);
+}
+
+.opq-shop-reroll {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.opq-shop-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+
+/* -------------------------------- 侧栏 -------------------------------- */
+
+.opq-log ul {
+  margin: 6px 0 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.opq-sheet {
+  padding: 12px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: var(--shadow-soft);
+}
+
+.opq-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.opq-table th {
+  text-align: right;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 2px 4px;
+}
+
+.opq-table td {
+  text-align: right;
+  padding: 2px 4px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.opq-table th:first-child,
+.opq-table td:first-child {
+  text-align: left;
+  font-family: var(--font-sans);
+}
+
+.opq-face-cell {
+  font-weight: 700;
+}
+
+.opq-owned {
+  margin: 6px 0 0;
+  padding-left: 16px;
+  font-size: 13px;
+}
+
+/* -------------------------------- 选面 -------------------------------- */
+
+.opq-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.opq-picker-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* -------------------------------- 选英雄 -------------------------------- */
+
+.opq-difficulty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.opq-nocombo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+.opq-hero-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.opq-heroes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.opq-hero-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.opq-hero-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 18px 14px;
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--line);
+  background: var(--cell-bg);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.12s ease, transform 0.12s ease;
+}
+
+.opq-hero-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--p1);
+}
+
+.opq-hero-art {
+  width: 58px;
+  height: 58px;
+  color: var(--p1);
+}
+
+.opq-hero-name {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.opq-hero-ability {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.4;
+}
+
+@media (max-width: 960px) {
+  .opq {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .opq-side {
+    order: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opq-die.is-new {
+    animation: none;
+  }
+}
+
+/* ------------------------------ 新手引导 ------------------------------ */
+
+.opq-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.opq-merchant {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.opq-tour {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.opq-tour-spot {
+  position: fixed;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--p1);
+  box-shadow: 0 0 0 9999px var(--backdrop);
+  transition: top 0.15s ease, left 0.15s ease, width 0.15s ease, height 0.15s ease;
+}
+
+.opq-tour-spot.is-hidden {
+  display: none;
+}
+
+.opq-tour-card {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  width: min(460px, calc(100vw - 24px));
+  padding: 14px 16px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  pointer-events: auto;
+}
+
+.opq-tour-card.is-top {
+  bottom: auto;
+  top: 16px;
+}
+
+.opq-tour-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.opq-tour-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.opq-tour-head strong {
+  font-size: 15px;
+}
+
+.opq-tour-body {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.opq-tour-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.opq-tour-spacer {
+  flex: 1;
+}
+
+@media (max-width: 960px) {
+  .opq-tour-card {
+    bottom: 10px;
+  }
+}
