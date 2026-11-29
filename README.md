@@ -1,5 +1,7 @@
 # 斑鸠游戏集合 · Dove Games
 
+[![Deploy to GitHub Pages](https://github.com/mosaLacr1/dove-games/actions/workflows/deploy.yml/badge.svg)](https://github.com/mosaLacr1/dove-games/actions/workflows/deploy.yml)
+
 一个可以不断往里塞新游戏的小游戏合集：**先进大厅选游戏，再进入游玩**。
 外壳（大厅 / 选卡 / 主题 / 返回 / 规则弹窗 / 存档命名空间 / 出错兜底）是公共的，
 每款游戏只是一个目录，自己带逻辑、界面和样式。

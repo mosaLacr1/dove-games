@@ -33,10 +33,9 @@ jobs:
       - name: Check & build
         run: npm run check
 
-      # enablement: 仓库还没开 Pages 时由这里自动打开（需要 pages: write）
+      # Pages 需先在仓库 Settings → Pages → Source 里选 GitHub Actions；
+      # GITHUB_TOKEN 没有管理员权限，无法用 enablement 自动建站。
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
       - uses: actions/upload-pages-artifact@v3
         with:
